@@ -119,7 +119,8 @@
     }
 
     function mpConnect(){
-      const url = (document.getElementById('mpServer')?.value || ((location.protocol==='https:'?'wss':'ws')+'://'+location.host+'/ws')).trim();
+      const raw = (document.getElementById('mpServer')?.value || '').trim();
+      const url = (!raw || /^auto$/i.test(raw)) ? ((location.protocol==='https:'?'wss':'ws')+'://'+location.host+'/ws') : raw;
       MP.name = (document.getElementById('mpName')?.value || 'Player').trim().slice(0,24) || 'Player';
       const room = (document.getElementById('mpRoom')?.value || '').trim().toUpperCase();
       const mode = document.querySelector('input[name="mpMode"]:checked')?.value || 'join';
@@ -227,8 +228,6 @@
     // Expose lobby handlers
     window.__mpConnect = mpConnect;
     window.__mpHostStart = mpHostStart;
-
-__state;
 
     // References (filled after DOMContentLoaded)
     let startOverlay, selector, nameInput, hudGameName, centerDash, centerCards;
@@ -700,7 +699,7 @@ renderHands();
 
       <div class="mp-row">
         <label>Server WS</label>
-        <input id="mpServer" value="AUTO" />
+        <input id="mpServer" value="" placeholder="AUTO" />
       </div>
       <div class="mp-row">
         <label>Nume</label>
